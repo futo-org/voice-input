@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.futo.voiceinput.BuildConfig
+import org.futo.voiceinput.shared.DEFAULT_AUTO_STOP_SILENCE_MS
 import org.futo.voiceinput.theme.presets.DevThemeYellow
 import org.futo.voiceinput.theme.presets.VoiceInputTheme
 
@@ -125,6 +126,7 @@ val EXT_PENDING_PURCHASE_ID = SettingsKey(stringPreferencesKey("purchase_id"), "
 val EXT_PENDING_PURCHASE_LAST_CHECK = SettingsKey(longPreferencesKey("purchase_status_last_check"), 0)
 
 val IS_VAD_ENABLED = SettingsKey(booleanPreferencesKey("enable_vad"), true)
+val AUTO_STOP_SILENCE_MS = SettingsKey(intPreferencesKey("auto_stop_silence_ms"), DEFAULT_AUTO_STOP_SILENCE_MS)
 val LEGACY_USE_LANGUAGE_SPECIFIC_MODELS = SettingsKey(booleanPreferencesKey("USE_LANGUAGE_SPECIFIC_MODELS"), true)
 
 val ALLOW_UNDERTRAINED_LANGUAGES = SettingsKey(booleanPreferencesKey("allow_undertrained_languages"), false)

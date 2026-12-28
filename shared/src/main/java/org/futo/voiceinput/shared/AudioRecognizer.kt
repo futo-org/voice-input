@@ -80,12 +80,20 @@ private fun getRecordingDeviceKind(type: Int): String {
     }
 }
 
+private const val VAD_FRAME_MS = 30 // 480 samples at 16 kHz
+const val DEFAULT_AUTO_STOP_SILENCE_MS = 2000
+
 data class RecordingSettings(
     val preferBluetoothMic: Boolean,
     val requestAudioFocus: Boolean,
     val canExpandSpace: Boolean,
-    val useVADAutoStop: Boolean
-)
+    val useVADAutoStop: Boolean,
+    val autoStopSilenceMs: Int = DEFAULT_AUTO_STOP_SILENCE_MS
+) {
+    fun shouldAutoStop(hasTalked: Boolean, silentFrames: Int, inhibitVAD: Boolean): Boolean {
+        return useVADAutoStop && hasTalked && !inhibitVAD && silentFrames * VAD_FRAME_MS >= autoStopSilenceMs
+    }
+}
 
 data class AudioRecognizerSettings(
     val modelRunConfiguration: MultiModelRunConfiguration,
@@ -337,8 +345,7 @@ class AudioRecognizer(
             if (nRead <= 0) break
             yield()
 
-            val hasNotTalkedRecently = hasTalked && (numConsecutiveNonSpeech > 66) && useVAD && !inhibitVAD
-            if (hasNotTalkedRecently) {
+            if (settings.recordingConfiguration.shouldAutoStop(hasTalked, numConsecutiveNonSpeech, inhibitVAD)) {
                 yield()
                 withContext(Dispatchers.Main) {
                     finish()

@@ -12,16 +12,18 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import org.futo.voiceinput.R
+import org.futo.voiceinput.settings.AUTO_STOP_SILENCE_MS
 import org.futo.voiceinput.settings.ENABLE_ANIMATIONS
 import org.futo.voiceinput.settings.ENABLE_SOUND
 import org.futo.voiceinput.settings.IS_VAD_ENABLED
-import org.futo.voiceinput.settings.LANGUAGE_TOGGLES
 import org.futo.voiceinput.settings.NavigationItem
 import org.futo.voiceinput.settings.NavigationItemStyle
 import org.futo.voiceinput.settings.PREFER_BT_MIC
 import org.futo.voiceinput.settings.REQUEST_AUDIO_FOCUS
 import org.futo.voiceinput.settings.ScreenTitle
+import org.futo.voiceinput.settings.SettingRadio
 import org.futo.voiceinput.settings.SettingToggleDataStore
+import org.futo.voiceinput.settings.SettingToggleDataStoreItem
 import org.futo.voiceinput.settings.SettingsRootList
 import org.futo.voiceinput.settings.SettingsViewModel
 import org.futo.voiceinput.settings.Tip
@@ -35,7 +37,7 @@ fun InputScreen(
     settingsViewModel: SettingsViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
-    val languages = useDataStore(LANGUAGE_TOGGLES)
+    val autoStop = useDataStore(IS_VAD_ENABLED)
 
     SettingsRootList {
         ScreenTitle(title = stringResource(id = R.string.input_options), showBack = true, navController = navController)
@@ -72,6 +74,22 @@ fun InputScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Tip(stringResource(R.string.stop_on_silence_info), TipKind.Info)
-        SettingToggleDataStore(stringResource(R.string.stop_on_silence), IS_VAD_ENABLED)
+        SettingToggleDataStoreItem(stringResource(R.string.stop_on_silence), autoStop)
+
+        val delays = listOf(500, 800, 1200, 2000, 3000)
+        SettingRadio(
+            stringResource(R.string.auto_stop_silence_duration),
+            delays,
+            delays.map { ms ->
+                val label = if (ms == AUTO_STOP_SILENCE_MS.default) {
+                    R.string.auto_stop_seconds_default
+                } else {
+                    R.string.auto_stop_seconds
+                }
+                stringResource(label, ms / 1000f)
+            },
+            AUTO_STOP_SILENCE_MS,
+            disabled = !autoStop.value
+        )
     }
 }

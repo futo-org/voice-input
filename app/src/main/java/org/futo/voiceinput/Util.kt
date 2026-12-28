@@ -19,6 +19,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.runBlocking
 import org.futo.voiceinput.downloader.DownloadActivity
+import org.futo.voiceinput.settings.AUTO_STOP_SILENCE_MS
 import org.futo.voiceinput.settings.CURRENT_MIGRATION_LEVEL
 import org.futo.voiceinput.settings.DISALLOW_SYMBOLS
 import org.futo.voiceinput.settings.ENABLE_30S_LIMIT
@@ -360,6 +361,7 @@ fun Context.loadRecognizerSettings(inlinePartialResult: Boolean = false): Recogn
             requestAudioFocus = getSetting(REQUEST_AUDIO_FOCUS),
             canExpandSpace = !getSetting(ENABLE_30S_LIMIT),
             useVADAutoStop = getSetting(IS_VAD_ENABLED),
+            autoStopSilenceMs = getSetting(AUTO_STOP_SILENCE_MS),
         )
     )
 }

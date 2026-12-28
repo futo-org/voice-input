@@ -172,6 +172,9 @@
     <string name="only_language_enabled">Enable another language to disable this one</string>
     <string name="input_options">Input</string>
     <string name="stop_on_silence">Automatically stop on silence</string>
+    <string name="auto_stop_silence_duration">Silence before stopping</string>
+    <string name="auto_stop_seconds">%1$.1f seconds</string>
+    <string name="auto_stop_seconds_default">%1$.1f seconds (default)</string>
     <string name="stop_on_silence_info">If you speak with pauses, you may wish to disable the option below. You can also pause automatic stopping temporarily by tapping and holding.</string>
     <string name="use_language_specific_models">Use language-specific models</string>
     <string name="use_language_specific_models_info">Language-specific models may be more accurate, but take extra time to switch after detecting the language. Currently only has effect with English.</string>
